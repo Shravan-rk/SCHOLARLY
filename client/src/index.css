@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-soft-gradient font-sans text-ink-900 antialiased;
+    min-height: 100vh;
+  }
+  ::selection {
+    @apply bg-brand-500/20 text-brand-800;
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(124, 77, 255, 0.35) transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, rgba(124, 77, 255, 0.5), rgba(56, 189, 248, 0.5));
+    border-radius: 999px;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-brand-400 ring-offset-2 ring-offset-white;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply border border-white/70 bg-white/70 shadow-card backdrop-blur-xl;
+  }
+  .glass-dark {
+    @apply border border-white/10 bg-ink-900/70 text-white backdrop-blur-xl;
+  }
+  .gradient-text {
+    @apply bg-gradient-to-r from-brand-600 via-brand-500 to-sky-500 bg-clip-text text-transparent;
+  }
+  .label-base {
+    @apply mb-1.5 block text-sm font-semibold text-ink-700;
+  }
+  .input-base {
+    @apply w-full rounded-2xl border border-brand-100 bg-white/80 px-4 py-3 text-sm text-ink-900 shadow-sm transition placeholder:text-ink-500/60 focus:border-brand-400 focus:bg-white focus:ring-4 focus:ring-brand-100;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full border border-brand-100 bg-brand-50/80 px-2.5 py-1 text-xs font-semibold text-brand-700;
+  }
+  select.input-base {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%237c4dff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+  }
+  .section-pad {
+    @apply px-4 sm:px-6 lg:px-8;
+  }
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+  .card-hover {
+    @apply transition duration-300 hover:-translate-y-1 hover:shadow-glow;
+  }
+  .skeleton {
+    @apply animate-pulse rounded-2xl bg-brand-100/60;
+  }
+  .bg-grid {
+    background-image: linear-gradient(rgba(124, 77, 255, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(124, 77, 255, 0.06) 1px, transparent 1px);
+    background-size: 42px 42px;
+  }
+  .bg-dots {
+    background-image: radial-gradient(rgba(124, 77, 255, 0.18) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .animate-delay-100 {
+    animation-delay: 100ms;
+  }
+  .animate-delay-200 {
+    animation-delay: 200ms;
+  }
+  .animate-delay-300 {
+    animation-delay: 300ms;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
