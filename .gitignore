@@ -8,3 +8,7 @@ build/
 *.sqlite
 *.sqlite3
 *.db
+*.db-wal
+*.db-shm
+database/data/
+backend/data/

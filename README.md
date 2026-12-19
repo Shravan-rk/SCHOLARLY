@@ -1,81 +1,140 @@
-# SCHOLARLY
+# Karnataka Scholarship & Government Scheme Checker
 
-**Smart Scholarship & Government Scheme Eligibility Checker**
+A full-stack demo application for discovering scholarships and government schemes, checking likely eligibility, preparing document checklists, comparing opportunities, and tracking application progress.
 
-SCHOLARLY is a full-stack web application that helps students discover scholarships and government welfare schemes they may be eligible for. It combines a profile-based eligibility engine, curated scheme explorers, personal dashboards, saved items, reminders, admin management, and PDF result exports in a responsive, premium interface.
+> This is not an official government website. All bundled records are demonstration data, marked unverified, and link to official portals for current rules and applications.
 
-> **Important:** The scheme and scholarship records bundled with this project are demo data for product evaluation. They are marked **Unverified** and link to official government portals. Always confirm eligibility, amounts, documents, and deadlines on the official source before applying.
+## Completed checklist
 
----
+- Reorganized the project into `frontend/`, `backend/`, `database/`, `scripts/`, and `docs/`.
+- Rebranded the interface around Karnataka scholarships and government schemes.
+- Added English/Kannada navigation, labels, and status guidance.
+- Expanded catalog fields, categories, education levels, criteria metadata, and seed data.
+- Added exact status labels: likely eligible, verify details, and not matching.
+- Added profile fields for occupation, student/farmer status, residence, and disability.
+- Added document checklists with account sync for logged-in users and local fallback for guests.
+- Added application tracking, reminders, saved items, and recently viewed items.
+- Added side-by-side comparison backed by a server-side catalogue endpoint.
+- Added a professional desktop sidebar and print-friendly detail pages.
+- Added JWT auth with student/admin roles and protected routes.
+- Added SQLite schema, migrations, seed data, indexes, and a force-reseed command.
+- Added Express controllers, services, models, middleware, routes, validation, and error handling.
+- Added root-level dev orchestration with clear startup URLs and failure output.
+- Added automated Node tests for eligibility logic and serialization.
 
-## Features
+## Final folder structure
 
-- **Eligibility checker** — multi-step form with income, category, education, state, occupation, residence, disability, and academic score inputs.
-- **Rule-based matching** — required and optional criteria are evaluated per scheme, producing `Eligible`, `Potentially Eligible`, or `Not Eligible` results with reasons.
-- **Scholarship and scheme explorers** — search, filter by category/state/level/scope, sort, and bookmark.
-- **Detail pages** — benefits, documents, eligibility criteria, application steps, official links, and reminders.
-- **Student dashboard** — profile completion, eligibility breakdown charts, saved items, reminders, recently viewed items.
-- **Authentication** — JWT-based registration and login, student/admin roles, protected routes.
-- **Admin console** — create, edit, and delete scholarships/schemes, manage criteria, view platform stats, change user roles, and remove users.
-- **PDF export** — download eligibility results with jsPDF.
-- **Bilingual UI** — English and Kannada labels.
-- **Premium UI** — Tailwind CSS, glassmorphism, gradients, motion, charts, and mobile navigation.
+```text
+scholarly/
+├── backend/
+│   ├── config/database.js
+│   ├── controllers/
+│   │   ├── activityController.js
+│   │   ├── adminController.js
+│   │   ├── authController.js
+│   │   ├── compareController.js
+│   │   ├── documentController.js
+│   │   ├── eligibilityController.js
+│   │   ├── profileController.js
+│   │   ├── scholarshipController.js
+│   │   ├── schemeController.js
+│   │   └── statsController.js
+│   ├── middleware/index.js
+│   ├── models/
+│   │   ├── profileModel.js
+│   │   └── serializers.js
+│   ├── routes/
+│   │   ├── activity.js
+│   │   ├── admin.js
+│   │   ├── auth.js
+│   │   ├── compare.js
+│   │   ├── documents.js
+│   │   ├── eligibility.js
+│   │   ├── profile.js
+│   │   ├── scholarships.js
+│   │   ├── schemes.js
+│   │   └── stats.js
+│   ├── services/
+│   │   ├── authService.js
+│   │   ├── eligibilityService.js
+│   │   └── seedService.js
+│   ├── tests/
+│   ├── .env.example
+│   ├── package.json
+│   └── server.js
+├── database/
+│   ├── data/                    # Generated SQLite files, gitignored
+│   ├── migrations/
+│   │   └── 001_tracking_and_documents.sql
+│   ├── schema/schema.sql
+│   └── seed/karnataka.js
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── context/
+│   │   ├── hooks/
+│   │   ├── layouts/
+│   │   ├── pages/
+│   │   ├── services/
+│   │   ├── styles/
+│   │   ├── App.jsx
+│   │   └── main.jsx
+│   ├── index.html
+│   ├── package.json
+│   └── vite.config.js
+├── docs/
+├── scripts/dev.js
+├── .env.example
+├── .gitignore
+├── package.json
+└── README.md
+```
 
----
-
-## Tech Stack
+## Technology stack
 
 | Layer | Technology |
 | --- | --- |
 | Frontend | React 18, Vite, React Router, Tailwind CSS, Framer Motion, Recharts, Lucide, jsPDF |
-| Backend | Node.js, Express, `node:sqlite`, JWT, bcryptjs |
-| Database | SQLite (built into Node.js) |
-| Tooling | npm, concurrently, PostCSS, Autoprefixer |
+| Backend | Node.js, Express, JWT, bcryptjs, CORS, dotenv |
+| Database | SQLite through built-in `node:sqlite` |
+| Tooling | npm, PostCSS, Autoprefixer, Node test runner |
 
-`node:sqlite` is built into modern Node.js, so no external database server is required.
-
----
+No external database server is required.
 
 ## Requirements
 
-- **Node.js 22.5+** (tested with Node 26). `node:sqlite` must be available.
-- **npm 10+**
-- Windows, macOS, or Linux
+- Node.js 22.5+ with `node:sqlite` available; verified on Node 26.
+- npm 10+; verified on npm 11.
 
-Check your versions:
+## Commands
 
-```bash
-node --version
-npm --version
-```
+Run all commands from the project root.
 
----
+| Command | Purpose |
+| --- | --- |
+| `npm run install:all` | Install root, backend, and frontend dependencies |
+| `npm run dev` | Start backend and frontend with startup URLs and failure messages |
+| `npm run dev:lan` | Start dev mode with Vite exposed on `0.0.0.0` |
+| `npm run dev:server` | Start only the API with file watching |
+| `npm run dev:client` | Start only the Vite dev server |
+| `npm run build` | Build the frontend for production |
+| `npm start` | Start Express and serve `frontend/dist` |
+| `npm run seed` | Force-reseed the SQLite database |
+| `npm test` | Run backend unit tests |
 
-## Quick Start
+On Windows PowerShell, use `npm.cmd` if script execution is disabled.
 
-### 1. Install dependencies
+## Local URLs
 
-From the project root:
+- Frontend: `http://localhost:5173`
+- API base: `http://localhost:5000/api`
+- Health check: `http://localhost:5000/api/health`
+- Production frontend served by Express: `http://localhost:5000`
 
-```bash
-npm install
-npm run install:all
-```
+## Configuration
 
-On Windows PowerShell, if `npm` is blocked by the execution policy, use `npm.cmd`:
-
-```powershell
-npm.cmd install
-npm.cmd run install:all
-```
-
-### 2. Configure the server (optional)
-
-The API works with defaults. To customize, copy the example file:
-
-```bash
-copy server\.env.example server\.env
-```
+Copy `.env.example` to `.env` at the project root, or `backend/.env.example` to `backend/.env`.
 
 ```env
 PORT=5000
@@ -83,244 +142,141 @@ JWT_SECRET=change-this-to-a-long-random-secret
 CLIENT_ORIGIN=http://localhost:5173
 ```
 
-For any non-local deployment, set a strong `JWT_SECRET`.
+The root dev orchestrator passes root `.env` values to both services. Change `JWT_SECRET` before any deployment.
 
-### 3. Run in development
-
-```bash
-npm run dev
-```
-
-- Frontend: `http://localhost:5173`
-- API: `http://localhost:5000`
-
-The database is created and seeded automatically on first server start.
-
-### 4. Build and run production
-
-```bash
-npm run build
-npm start
-```
-
-The Express server serves the built frontend from `client/dist` at `http://localhost:5000`.
-
-### Reset demo data
-
-```bash
-npm run seed
-```
-
-This force-reseeds scholarships, schemes, users, saved items, and reminders.
-
----
-
-## Demo Accounts
+## Demo accounts
 
 | Role | Email | Password |
 | --- | --- | --- |
 | Student | `student@scholarly.in` | `Student@123` |
 | Admin | `admin@scholarly.in` | `Admin@123` |
 
-Forgot-password is a local demo stub and does not send email. Change these credentials before any public deployment.
+## Database
 
----
+SQLite database file: `database/data/scholarly.db`.
 
-## Available Scripts
+Tables:
 
-Run from the project root:
-
-| Script | Description |
+| Table | Purpose |
 | --- | --- |
-| `npm run install:all` | Install server and client dependencies |
-| `npm run dev` | Run API and Vite dev server together |
-| `npm run dev:lan` | Run both servers with Vite exposed on `0.0.0.0` |
-| `npm run dev:server` | Run only the API with file watching |
-| `npm run dev:client` | Run only the Vite dev server |
-| `npm run build` | Build the frontend for production |
-| `npm start` | Start the Express server and serve `client/dist` |
-| `npm run seed` | Force-reseed the SQLite database |
+| `users` | Accounts, roles, and auth credentials |
+| `student_profiles` | Student eligibility profiles |
+| `scholarships` | Scholarship catalogue |
+| `government_schemes` | Government scheme catalogue |
+| `eligibility_criteria` | Rule rows for scholarships and schemes |
+| `saved_scholarships` | Bookmarked scholarships |
+| `saved_schemes` | Bookmarked schemes |
+| `application_reminders` | Reminders created from detail pages |
+| `application_tracking` | Manual application tracking entries |
+| `document_checklists` | Per-user document checklist state |
+| `eligibility_checks` | Saved eligibility runs and summaries |
+| `recently_viewed` | Recently viewed catalogue items |
 
-PowerShell users can replace `npm` with `npm.cmd` if script execution is disabled.
+The schema is mirrored in `database/schema/schema.sql`, with incremental changes in `database/migrations/`. `database/seed/karnataka.js` exposes the single Karnataka demo dataset used by `backend/services/seedService.js`.
 
----
+## API endpoints
 
-## Project Structure
+Base URL: `http://localhost:5000/api`.
 
-```text
-scholarly/
-├── client/
-│   ├── public/
-│   ├── src/
-│   │   ├── components/      # Shell, cards, UI primitives, forms
-│   │   ├── context/         # Auth and toast providers
-│   │   ├── lib/             # API client, i18n, constants
-│   │   ├── pages/           # All application routes
-│   │   ├── App.jsx
-│   │   ├── main.jsx
-│   │   └── index.css
-│   ├── index.html
-│   ├── tailwind.config.js
-│   └── vite.config.js
-├── server/
-│   ├── data/                # SQLite database (generated, gitignored)
-│   ├── src/
-│   │   ├── routes/          # Auth, profile, schemes, eligibility, admin, activity
-│   │   ├── auth.js
-│   │   ├── db.js
-│   │   ├── eligibility.js
-│   │   ├── middleware.js
-│   │   ├── seed.js
-│   │   └── index.js
-│   └── .env.example
-├── package.json
-└── README.md
-```
+### Public and catalog
 
----
-
-## Application Routes
-
-| Route | Access | Purpose |
+| Method | Endpoint | Purpose |
 | --- | --- | --- |
-| `/` | Public | Landing page |
-| `/login`, `/register`, `/forgot-password` | Public | Authentication |
-| `/eligibility` | Public | Eligibility form |
-| `/results` | Public | Latest result summary and PDF export |
-| `/scholarships`, `/scholarships/:id` | Public | Scholarship explorer and details |
-| `/schemes`, `/schemes/:id` | Public | Scheme explorer and details |
-| `/dashboard` | Student | Personal dashboard |
-| `/profile` | Student | Profile editor |
-| `/saved` | Student | Saved items and reminders |
-| `/admin` | Admin | Admin console |
-| `*` | Public | Not found |
+| `GET` | `/health` | API health status |
+| `GET` | `/stats/public` | Homepage counts |
+| `GET` | `/scholarships` | List, search, filter, sort, and limit scholarships |
+| `GET` | `/scholarships/:id` | Scholarship details, criteria, and saved state |
+| `GET` | `/schemes` | List, search, filter, and limit government schemes |
+| `GET` | `/schemes/:id` | Scheme details, criteria, and saved state |
+| `POST` | `/compare` | Compare selected catalogue items from server data |
+| `GET` | `/compare?items=scholarship:1,scheme:2` | Compare via query string |
+| `POST` | `/eligibility/check` | Run eligibility matching |
 
----
+### Authentication and profile
 
-## API Overview
-
-Base URL: `http://localhost:5000/api`
-
-### Auth and profile
-
-| Method | Endpoint | Description |
+| Method | Endpoint | Purpose |
 | --- | --- | --- |
 | `POST` | `/auth/register` | Register a student |
 | `POST` | `/auth/login` | Log in and receive a JWT |
-| `POST` | `/auth/forgot-password` | Demo reset stub |
-| `GET` | `/auth/me` | Current authenticated user |
-| `GET` | `/profile` | Get current student profile |
-| `PUT` | `/profile` | Update current student profile |
+| `POST` | `/auth/forgot-password` | Demo password reset notice |
+| `GET` | `/auth/me` | Current user |
+| `GET` | `/profile` | Current profile |
+| `PUT` | `/profile` | Save current profile |
 
-### Catalog and eligibility
+### Authenticated activity
 
-| Method | Endpoint | Description |
+| Method | Endpoint | Purpose |
 | --- | --- | --- |
-| `GET` | `/scholarships` | List/filter scholarships |
-| `GET` | `/scholarships/:id` | Scholarship details and criteria |
-| `GET` | `/schemes` | List/filter government schemes |
-| `GET` | `/schemes/:id` | Scheme details and criteria |
-| `POST` | `/eligibility/check` | Run eligibility check (guest or authenticated) |
-| `GET` | `/eligibility/latest` | Latest saved check for current user |
-| `GET` | `/stats/public` | Public homepage statistics |
-
-### Student activity
-
-| Method | Endpoint | Description |
-| --- | --- | --- |
-| `GET` | `/saved` | List saved scholarships/schemes |
-| `POST` | `/saved/scholarship/:id` | Toggle scholarship bookmark |
-| `POST` | `/saved/scheme/:id` | Toggle scheme bookmark |
+| `GET` | `/saved` | Saved scholarships and schemes |
+| `POST` | `/saved/scholarship/:id` | Toggle a saved scholarship |
+| `POST` | `/saved/scheme/:id` | Toggle a saved scheme |
 | `GET` | `/reminders` | List reminders |
-| `POST` | `/reminders` | Create reminder |
-| `DELETE` | `/reminders/:id` | Delete reminder |
+| `POST` | `/reminders` | Create a reminder |
+| `PATCH` | `/reminders/:id` | Update reminder status |
+| `DELETE` | `/reminders/:id` | Delete a reminder |
+| `GET` | `/tracker` | List manual tracking entries |
+| `POST` | `/tracker` | Create a tracking entry |
+| `PUT` | `/tracker/:id` | Update a tracking entry |
+| `DELETE` | `/tracker/:id` | Delete a tracking entry |
+| `GET` | `/documents` | List all document checklist groups |
+| `GET` | `/documents/:type/:id` | List one document checklist |
+| `PUT` | `/documents/:type/:id` | Replace one document checklist |
+| `POST` | `/documents/:type/:id/toggle` | Toggle one document item |
+| `DELETE` | `/documents/:type/:id/:key` | Remove one document item |
 | `GET` | `/recently-viewed` | Recently viewed items |
-| `GET` | `/dashboard` | Aggregated dashboard payload |
+| `GET` | `/dashboard` | Dashboard summary |
+| `GET` | `/eligibility/latest` | Latest saved eligibility run |
 
 ### Admin
 
-All admin routes require a JWT for a user with the `admin` role.
+All admin routes require an `admin` JWT.
 
-| Method | Endpoint | Description |
+| Method | Endpoint | Purpose |
 | --- | --- | --- |
-| `GET` | `/admin/stats` | Platform totals and breakdowns |
+| `GET` | `/admin/stats` | Platform totals and charts |
 | `POST` | `/admin/scholarships` | Create scholarship |
-| `PUT` | `/admin/scholarships/:id` | Update scholarship and criteria |
+| `PUT` | `/admin/scholarships/:id` | Update scholarship |
 | `DELETE` | `/admin/scholarships/:id` | Delete scholarship |
 | `POST` | `/admin/schemes` | Create scheme |
-| `PUT` | `/admin/schemes/:id` | Update scheme and criteria |
+| `PUT` | `/admin/schemes/:id` | Update scheme |
 | `DELETE` | `/admin/schemes/:id` | Delete scheme |
 | `GET` | `/admin/criteria/:type/:id` | Read criteria |
 | `GET` | `/admin/users` | List users |
-| `PATCH` | `/admin/users/:id/role` | Change student/admin role |
+| `PATCH` | `/admin/users/:id/role` | Change user role |
 | `DELETE` | `/admin/users/:id` | Delete user |
 
----
+## Application routes
 
-## Eligibility Logic
+`/`, `/login`, `/register`, `/forgot-password`, `/eligibility`, `/results`, `/scholarships`, `/scholarships/:id`, `/schemes`, `/schemes/:id`, `/dashboard`, `/profile`, `/saved`, `/tracker`, `/compare`, `/help`, `/admin`, and `*`.
 
-Each scheme has criteria with a `field`, `operator`, `value`, `label`, and `required` flag. Supported operators include equality, inequality, numeric comparisons, inclusion, and presence checks.
+## Eligibility logic
 
-- A failed **required** criterion makes the scheme `Not Eligible`.
-- A missing profile value on a required criterion, or a failed optional criterion, makes the scheme `Potentially Eligible`.
-- When all required criteria pass and no optional issue remains, the scheme is `Eligible`.
-- Each result includes matched and unmatched criteria so students can see why a scheme was recommended.
+Each criterion has a field, operator, expected value, human-readable label, and required flag.
 
-The engine is intentionally transparent and rule-based. It is not a substitute for an official eligibility determination.
+- Any failed required criterion produces `not_eligible`.
+- Missing required values or optional issues produce `potentially_eligible`.
+- All required and optional criteria passing produces `eligible`.
+- Every result includes reasons and a next-step label.
 
----
+This is a transparent preliminary matcher, not an official approval.
 
-## Data Accuracy and Disclaimer
+## Verification
 
-- Demo scholarships and schemes are seeded with `verified = 0`.
-- No official deadlines or benefit amounts are presented as verified. Open/close dates are `null` in seed data.
-- Official links point to government portals but may change.
-- Users can add their own reminders; these are private notes, not official deadlines.
-- Verify every detail on the relevant official portal before applying.
+Run:
 
-This project is an educational/demo application and is not affiliated with any government department.
-
----
-
-## Troubleshooting
-
-**`npm.ps1 cannot be loaded because running scripts is disabled`**
-
-Use `npm.cmd` in PowerShell:
-
-```powershell
-npm.cmd run dev
+```bash
+npm test
+npm run build
+npm run dev
 ```
 
-Or adjust the execution policy for the current user if your environment allows it.
+Then open `http://localhost:5173`, confirm `http://localhost:5000/api/health` returns `{"status":"ok","service":"scholarly-api"}`, register or log in with a demo account, run an eligibility check, save an item, add a tracker entry, tick a document, and compare two catalogue items.
 
-**`node:sqlite` is not available**
+## Limitations
 
-Upgrade Node.js to a version that includes `node:sqlite` (22.5+ recommended).
-
-**Port already in use**
-
-Change `PORT` in `server/.env`, then restart the API. Update the client API base if needed.
-
-**Database looks stale**
-
-Stop the server and run `npm run seed`, or delete `server/data/scholarly.db` and restart.
-
-**Blank page in production**
-
-Run `npm run build` before `npm start`, and confirm `client/dist/index.html` exists.
-
----
-
-## Security Notes
-
-- Replace the demo `JWT_SECRET` and seeded passwords before deployment.
-- The demo forgot-password endpoint does not send email and should be replaced with a real reset flow.
-- Add rate limiting, HTTPS, and stricter CORS for production.
-- Uploaded files, payments, and external notifications are intentionally out of scope.
-
----
-
-## License
-
-This project is provided for educational and demonstration purposes.
+- Scheme data is curated demo data and must be verified on official portals.
+- No live government API, application submission, payment, email, or SMS integration is included.
+- Forgot-password is a local demo notice only.
+- Deadlines in seed data are intentionally null where official schedules vary.
+- Demo credentials and the default JWT secret must be replaced before deployment.
+- Guest comparison and document checklists use browser storage; account-backed data syncs to SQLite.
